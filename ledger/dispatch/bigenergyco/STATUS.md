@@ -905,9 +905,10 @@ Live-defect tier closed (#467, #479, #453, #442, #444, #447). Wave 0/1 code rows
 **CI classification (the 2026-11-30 dispatch's act 1-2), filed on #145 (comment 7306937074) and #429 (comment 7307091618).** At main `7f6a03e5`: all nine GitHub Actions check-runs carry the annotation "The job was not started because your account is locked due to a billing issue" — nothing started, so the Actions panel is not evidence in either direction and the cause is an owner act. The lane's rail is green at the same SHA: CircleCI pipeline `518` / workflow `verify` / job `387` = success (2026-12-01T09:35:47Z). `jev-complete` stays red-by-design until O-01.
 
 **Landing — PR #520, squash `694d232d`.** Rail `verify` success at the exact PR head `d83db6f1` (pipeline `519`, workflow `verify`, job `388`). Cures two P1 Codex findings from #466, both verified still-present at HEAD:
+
 - `4577060111` — the widened sanity-badge corpus had no test pinning #358's floors. `scripts/champion-audit-sanityBadge.mjs` now declares `SOUND_CORPUS_FLOOR = 50`, `BROKEN_CORPUS_FLOOR = 20` and `corpusSpace()`; the test asserts the generator space clears both floors and that the committed corpus receipt claims no more cases than the generator can build.
 - `4572968954` — the frontier cost-scope copy had no regression test. `tests/frontier.test.mjs` now pins `frontierX`/`frontierColCost`/`frontierColRange`/`frontierTableCaption` in every locale plus the English parts/DIY/labour semantics.
-Local battery before push: `node --test` on both files 32/32, `check-chars` OK, `format:check` OK; no shipped asset changed, so no stamp bump.
+  Local battery before push: `node --test` on both files 32/32, `check-chars` OK, `format:check` OK; no shipped asset changed, so no stamp bump.
 
 **#466 cohort, batch 1 (filed on the issue, 2026-12-01):** found 70 / verified 8 / dispositioned 8 / patched 2, each with its PR-thread reply (`4732058897`-series on #373/#375, `4752059944` on #412, `4752060543` on #417, `4752061065` on #427, `4752061434` on #461, `4752061748` on #465, `4752085036` on #459). Five FIXED, two cured in #520, one **new still-present**: `4657368070` — `#coordDetails` still ships `style="… display: none"` in `index.html:747-749` while both reveal paths only set `.open`, so the manual lat/lon inputs have no reachable UI. Next pass's fix.
 
