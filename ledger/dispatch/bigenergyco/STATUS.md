@@ -882,3 +882,20 @@ No code change this pass. #438's acceptance requires a shared link's preview ren
 ## Readiness line (2026-11-27, after the #438 parking)
 
 Live-defect tier closed (#467, #479, #453, #442, #444, #447). Wave 0/1 code rows landed (#436, #441, #430, #440); Wave 2–3 #438 is now DECISION-READY with its gate receipt (server-side preview infra needed). Next rung in filed order: **#353 frontier** (Champion + Reliability + Governance), then #358, #364, #361/#362, #366 (SEO program). Main `47abc190`, rail green at every merged head, `npm test` 2444/2444, staging stamp `20261127v`. #364 (six suite gates) and #328 stay parked; #360 waits on promotion (production untouched, still the 2026-11-04 deploy). WAIT-STATE: idle, no in-flight command.
+
+## Landing record — 2026-11-27 (Wave 4: #353 Champion Audit frontier parked DECISION-READY)
+
+No code change this pass beyond what was already in tree. #353's measurement is complete and published (receipt `docs/lane/data-reads/2026-11-10-champion-audit-frontierLayer.json`, 12/12 corpus cases FIRE, 36/36 budget picks moved, 8/12 knee-vs-optimum divergence); the comment/constant mismatch at `FRONTIER_MIN_STEP_PP` is corrected (comment now states 1.0 pp; value unchanged at 1.0). The rules-change acceptance limb fires (cost move >5% on >20% of sites), but the challenger is a design decision (analytic-envelope knee stable by construction), not a tuning one — parked DECISION-READY pending owner direction. Gate receipt on #353, mirrors on #429/#145.
+
+- **#353** — measurement + comment correction verified; challenger (analytic-envelope knee) awaits owner decision. Shipped behaviour stands; stability table is the evidence.
+- **Filing-time overlap check (this turn):** frontier ownership stated once in #429's Unification Record; no second home in the open set; attached to #353 only. No new issue or dispatch filed.
+
+### Census — re-derived live after the #353 parking (2026-11-27)
+
+- **Main head `e6e1d51b`.** Open PRs: #513 (dependabot, untouched). Open issues 29.
+- **DECISION-READY with gate receipts:** #353 (new), #438, #401, #402, #403, #440 (tariff-record residue), #431, #364, #328.
+- **Open burndown rows still to land:** #358 (badge thresholds, under #345), #364 (advisor CORS), #361 (staging-origin naming), #362 (plan-vs-policy drift), #366 + #393–#399 + #408 (SEO program), #360 (closes on promotion), #400/#429 (close on the 18-attribute scorecard PASS), #466 (Codex findings), #514/#515 (oversight lessons). #366 (SEO program) is the next big rung after #358/#364.
+
+## Readiness line (2026-11-27, after the #353 parking)
+
+Live-defect tier closed (#467, #479, #453, #442, #444, #447). Wave 0/1 code rows landed (#436, #441, #430, #440); Wave 2–3 #438 DECISION-READY; #353 DECISION-READY (measurement published, design decision pending). Next rung in filed order: **#358 badge thresholds** (under #345), then #364 (advisor CORS, 6 suite gates), then #361/#362, then #366 (SEO program). Main `e6e1d51b`, rail green at every merged head, `npm test` 2444/2444, staging stamp `20261127v`. #364 and #328 stay parked; #360 waits on promotion (production untouched, still the 2026-11-04 deploy). WAIT-STATE: idle, no in-flight command.
