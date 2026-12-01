@@ -921,3 +921,26 @@ Live-defect tier closed (#467, #479, #453, #442, #444, #447). Wave 0/1 code rows
 ## Readiness line (2026-12-01)
 
 Live-defect tier closed; Wave 0-3 rows landed or parked with receipts; CI face classified as a billing lock (owner act) with the rail green at main. Main `694d232d`, rail green at every merged head, staging stamp `20261127v`, production untouched (2026-11-04 deploy, #360). Next rung: the #466 cohort continuation, starting with the `4657368070` coordinate-disclosure cure. WAIT-STATE: idle, no in-flight command.
+
+## Landing record — 2026-12-01 (#466 4657368070: manual coordinate entry reachable again)
+
+**Defect (Codex 4657368070).** `index.html` shipped the disclosure holding the manual latitude/longitude inputs as `<details id="coordDetails" style="margin-top: 0.5rem; display: none">`, while both reveal paths only set the element's `open` property (`assets/js/sizing/ui.js:8764` on share restore, `assets/js/sizing/location-picker.js:321` on geolocate). `display: none` removes an element from layout and from the accessibility tree, so `.open` was inert: the manual coordinate entry had no reachable UI for any visitor, and the block's own copy invited them to "enter custom latitude and longitude manually".
+
+**Cure at the owning layer.** The block is a native `<details>`, whose collapsed state is the absence of `open`, not a CSS hide. The inline `display: none` is removed, so both entry points reveal it through the single property they already set — no third writer, no new mechanism, the collapse behaviour and the sibling roof-map/geolocate paths untouched.
+
+**Landing — PR #522, squash `8284181c`.** Rail: CircleCI pipeline `526` / workflow `verify` / job `395` = **success** at the exact PR head `4092b4af` (workflow/job API reads, 2026-12-01). One earlier head, `35302aa9`, failed the rail at the _Code style_ step because the new test file was untracked when `format:check` ran (the gate reads tracked files only): caught on the rail, formatted, repushed — recorded so the false-green class stays visible.
+
+**Pin.** `tests/coord-disclosure-reachability.test.mjs` asserts the contract: markup does not hide the block (inline display/visibility/hidden attribute), it rests collapsed with both labelled inputs behind a `<summary>`, no stylesheet rule hides `#coordDetails`, and every writer in `assets/js` + `scripts` reveals through `.open` with no competing `.style.display` / `classList` / `.hidden` writer. Pre-fix tree (index.html stashed, test kept): **1 failure**. Merged tree: **4/4 pass**.
+
+**Rendered surface (driven locally, not inferred).** Local static server, 1269px browser: resting `display: block` / `open: false` / summary visible / inputs `checkVisibility() === false`; summary click → `open: true`, both inputs visible and editable, summary focusable and inputs tabbable; share-restore document → `open: true` with `34.05` / `-118.24` filled; geolocate click (browser geolocation stubbed, app path real) → `open: true` with `40.71` / `-74.01`; a real typed edit kept focus, value and the app's "custom coordinates" note; console clean. Limits stated: local artifact of the merged tree, not the deployed staging stamp, and the geolocate branch used a stubbed browser API because this seat cannot grant a real permission — the staging drive at the next deploy is the closing receipt.
+
+### Census — re-derived live after the merge (2026-12-01)
+
+- **Main head `8284181c`.** Open PRs: **1** (#513 dependabot, untouched). Open issues **29**.
+- **#466:** cohort found 70 / verified 9 / dispositioned 9 / patched 3 (batch 1 = `7307182815`; this finding filed with its rendered receipt).
+- **Register position:** #466 continuation (P1s by PR number, then P2s), then #440's tariff-record fields, then the #431 six-case matrix, the numbers cluster, #515/#514, #364/#362.
+- **Parked with receipts, none holding the queue:** #328 (owner, Cloudflare) · #361 (owner names the staging origin) · #362 (owner-approved plan amendment) · #364 (one `wrangler deploy`, access change) · #401/#402/#403 · #438 · #353 · #358 · #360.
+
+## Readiness line (2026-12-01, after the coordinate-disclosure cure)
+
+The manual coordinate entry is reachable again and pinned; the live-defect tier plus this Codex P2 are the closed rows on the current shape. Main `8284181c`, rail green at every merged head, staging stamp `20261127v` (staging re-drive owed to carry this cure), production untouched (2026-11-04 deploy, #360). Next rung: the #466 cohort continuation. WAIT-STATE: idle, no in-flight command.
