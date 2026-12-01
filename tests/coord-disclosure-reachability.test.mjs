@@ -38,7 +38,10 @@ function bounds() {
   const tagEnd = HTML.indexOf(">", at);
   const closeEnd = HTML.indexOf("</details>", tagEnd);
   assert.ok(tagEnd > at && closeEnd > tagEnd, "#coordDetails must close");
-  return { openTag: HTML.slice(openStart, tagEnd + 1), inner: HTML.slice(tagEnd + 1, closeEnd) };
+  return {
+    openTag: HTML.slice(openStart, tagEnd + 1),
+    inner: HTML.slice(tagEnd + 1, closeEnd),
+  };
 }
 
 test("the coordinate disclosure is not hidden by its own markup", () => {
@@ -58,7 +61,11 @@ test("the coordinate disclosure rests collapsed and holds the manual inputs", ()
   // Native <details> without `open` renders collapsed: the resting UI keeps
   // one summary line and nothing else, so the cure does not force it open.
   assert.doesNotMatch(openTag, /(^|\s)open(\s|=|>)/i, "must not ship open");
-  assert.match(inner, /<summary\b/, "the block needs its keyboard-focusable summary");
+  assert.match(
+    inner,
+    /<summary\b/,
+    "the block needs its keyboard-focusable summary",
+  );
   assert.match(inner, /id="latInput"/);
   assert.match(inner, /id="lonInput"/);
   assert.match(inner, /for="latInput"/, "the latitude input needs its label");
@@ -110,5 +117,8 @@ test("every reveal sets .open and no writer sets a second hidden state", () => {
   }
   // The share restore and the geolocate path both reveal it; if this drops to
   // one, a path lost its reveal.
-  assert.ok(writers >= 2, `expected at least two reveal paths, found ${writers}`);
+  assert.ok(
+    writers >= 2,
+    `expected at least two reveal paths, found ${writers}`,
+  );
 });
