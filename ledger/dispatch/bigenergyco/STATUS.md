@@ -899,3 +899,24 @@ No code change this pass beyond what was already in tree. #353's measurement is 
 ## Readiness line (2026-11-27, after the #353 parking)
 
 Live-defect tier closed (#467, #479, #453, #442, #444, #447). Wave 0/1 code rows landed (#436, #441, #430, #440); Wave 2–3 #438 DECISION-READY; #353 DECISION-READY (measurement published, design decision pending). Next rung in filed order: **#358 badge thresholds** (under #345), then #364 (advisor CORS, 6 suite gates), then #361/#362, then #366 (SEO program). Main `e6e1d51b`, rail green at every merged head, `npm test` 2444/2444, staging stamp `20261127v`. #364 and #328 stay parked; #360 waits on promotion (production untouched, still the 2026-11-04 deploy). WAIT-STATE: idle, no in-flight command.
+
+## Landing record — 2026-12-01 (#466 P1 test gaps cured, CI classified, census re-derived)
+
+**CI classification (the 2026-11-30 dispatch's act 1-2), filed on #145 (comment 7306937074) and #429 (comment 7307091618).** At main `7f6a03e5`: all nine GitHub Actions check-runs carry the annotation "The job was not started because your account is locked due to a billing issue" — nothing started, so the Actions panel is not evidence in either direction and the cause is an owner act. The lane's rail is green at the same SHA: CircleCI pipeline `518` / workflow `verify` / job `387` = success (2026-12-01T09:35:47Z). `jev-complete` stays red-by-design until O-01.
+
+**Landing — PR #520, squash `694d232d`.** Rail `verify` success at the exact PR head `d83db6f1` (pipeline `519`, workflow `verify`, job `388`). Cures two P1 Codex findings from #466, both verified still-present at HEAD:
+- `4577060111` — the widened sanity-badge corpus had no test pinning #358's floors. `scripts/champion-audit-sanityBadge.mjs` now declares `SOUND_CORPUS_FLOOR = 50`, `BROKEN_CORPUS_FLOOR = 20` and `corpusSpace()`; the test asserts the generator space clears both floors and that the committed corpus receipt claims no more cases than the generator can build.
+- `4572968954` — the frontier cost-scope copy had no regression test. `tests/frontier.test.mjs` now pins `frontierX`/`frontierColCost`/`frontierColRange`/`frontierTableCaption` in every locale plus the English parts/DIY/labour semantics.
+Local battery before push: `node --test` on both files 32/32, `check-chars` OK, `format:check` OK; no shipped asset changed, so no stamp bump.
+
+**#466 cohort, batch 1 (filed on the issue, 2026-12-01):** found 70 / verified 8 / dispositioned 8 / patched 2, each with its PR-thread reply (`4732058897`-series on #373/#375, `4752059944` on #412, `4752060543` on #417, `4752061065` on #427, `4752061434` on #461, `4752061748` on #465, `4752085036` on #459). Five FIXED, two cured in #520, one **new still-present**: `4657368070` — `#coordDetails` still ships `style="… display: none"` in `index.html:747-749` while both reveal paths only set `.open`, so the manual lat/lon inputs have no reachable UI. Next pass's fix.
+
+### Census — re-derived live (2026-12-01)
+
+- **Main head `694d232d`.** Open PRs: #513 (dependabot npm group, not lane work). Open issues 29.
+- **Register position:** #466 in progress (batch 1 of the 70-finding cohort). Next items in the 2026-11-30 dispatch order: #466 continuation, #440 fields, #431 matrix, the numbers cluster, #515/#514 censuses, #364/#362.
+- **Parked with receipts, none holding the queue:** #328 (owner, Cloudflare) · #361 (owner names the staging origin) · #362 (owner-approved plan amendment) · #364 (one `wrangler deploy`, access change) · #401/#402/#403 (cited data / Actions-locked rendered census) · #438 (server-side preview surface) · #353 (challenger design decision) · #358 (remote model answers) · #360 (closes on the next gated promote).
+
+## Readiness line (2026-12-01)
+
+Live-defect tier closed; Wave 0-3 rows landed or parked with receipts; CI face classified as a billing lock (owner act) with the rail green at main. Main `694d232d`, rail green at every merged head, staging stamp `20261127v`, production untouched (2026-11-04 deploy, #360). Next rung: the #466 cohort continuation, starting with the `4657368070` coordinate-disclosure cure. WAIT-STATE: idle, no in-flight command.
