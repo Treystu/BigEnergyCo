@@ -743,10 +743,9 @@
                   ></p>
                 </div>
 
-                <details
-                  id="coordDetails"
-                  style="margin-top: 0.5rem; display: none"
-                >
+                <!-- Collapsed state is `open`'s absence, not a CSS hide:
+                     both reveal paths set .open (Codex 4657368070). -->
+                <details id="coordDetails" style="margin-top: 0.5rem">
                   <summary
                     style="
                       cursor: pointer;
