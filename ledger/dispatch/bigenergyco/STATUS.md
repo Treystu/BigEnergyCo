@@ -865,3 +865,20 @@ No code change this pass: cited labour data is absent from the repo/issue contex
 ## Readiness line (2026-11-27, after the #401/#402/#403 parkings)
 
 Live-defect tier closed (#467, #479, #453, #442, #444, #447). Wave 0/1 code rows landed (#436, #441, #430, #440); their residues (#440 tariff-record, #431) and now #401/#402/#403 are DECISION-READY with gate receipts. Next rung in filed order: **#438 share card** (Wave 2–3 value surface), then #353/#358, #364, #361/#362, #366. Main `333b6371`, rail green at every merged head, `npm test` 2444/2444, staging stamp `20261127v`. #364 (six suite gates) and #328 stay parked; #360 waits on promotion (production untouched, still the 2026-11-04 deploy). WAIT-STATE: idle, no in-flight command.
+
+## Landing record — 2026-11-27 (Wave 2–3: #438 share card parked DECISION-READY)
+
+No code change this pass. #438's acceptance requires a shared link's preview rendered by two independent fetchers showing the run's figures, which is a server-side read (OG tags + generated image per locale from the canonical dictionary). The repo is a zero-runtime-dependency static site and the rail is node-only with no browser/network, so the acceptance cannot be verified here. Parked DECISION-READY with the gate receipt on #438 and mirrors on #429/#145.
+
+- **#438** — recipient-landing half already covered by the existing codec + F2 matrix; only the preview half is unbuilt, and it needs (a) an owner decision on Cloudflare Pages Functions scope (D-21 carve-out is showcase-only) and (b) an authorized driven run of the two-fetcher preview check. No code change warranted until then.
+- **Filing-time overlap check (this turn):** the share preview/OG-image generation has no second home in the open set; attached to #438 only. No new issue or dispatch filed.
+
+### Census — re-derived live after the #438 parking (2026-11-27, read: gh issue list + check-runs, this session)
+
+- **Main head `47abc190`.** Open PRs: #513 (dependabot npm group bump, untouched). Open issues 29.
+- **DECISION-READY with gate receipts:** #438 (new), #401, #402, #403, #440 (tariff-record residue), #431, #364, #328.
+- **Open burndown rows still to land:** #353 (frontier), #358 (badge thresholds, under #345), #361 (staging-origin naming), #362 (plan-vs-policy drift), #366 + #393–#399 + #408 (SEO program), #360 (closes on promotion), #400/#429 (close on the 18-attribute scorecard PASS), #466 (Codex findings), #514/#515 (oversight lessons, not burndown rows).
+
+## Readiness line (2026-11-27, after the #438 parking)
+
+Live-defect tier closed (#467, #479, #453, #442, #444, #447). Wave 0/1 code rows landed (#436, #441, #430, #440); Wave 2–3 #438 is now DECISION-READY with its gate receipt (server-side preview infra needed). Next rung in filed order: **#353 frontier** (Champion + Reliability + Governance), then #358, #364, #361/#362, #366 (SEO program). Main `47abc190`, rail green at every merged head, `npm test` 2444/2444, staging stamp `20261127v`. #364 (six suite gates) and #328 stay parked; #360 waits on promotion (production untouched, still the 2026-11-04 deploy). WAIT-STATE: idle, no in-flight command.
