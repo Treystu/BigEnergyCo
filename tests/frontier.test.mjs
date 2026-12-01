@@ -32,6 +32,7 @@ import {
   CHEMISTRIES,
 } from "../assets/js/sizing/engine.js";
 import { batteryReplacements } from "../assets/js/sizing/money.js";
+import { LOCALES } from "../assets/js/shared/locales.js";
 import { fullRange } from "../assets/js/sizing/pricing.js";
 import { synthesizeFromProfile } from "../assets/js/sizing/nasa.js";
 import {
@@ -887,4 +888,35 @@ test("ADOPT: with the flag every dot is lifetime-verified", async () => {
   const rawTop = Math.max(...raw.points.map((p) => p.outcomePct));
   const optTop = Math.max(...opt.points.map((p) => p.outcomePct));
   assert.ok(optTop >= rawTop - 1e-9, "optimized ceiling >= lattice ceiling");
+});
+
+// #466 (Codex 4572968954): the frontier's cost scope must say PARTS on the
+// axis, the table and its caption, in every locale. The chart plots the
+// do-it-yourself parts basket while the cards beside it price judged routes;
+// a caption that stopped naming the basket would let a reader take the curve
+// for an installed quote (the #401 lesson).
+test("the frontier names its cost scope as parts, in every locale", () => {
+  const SCOPE_KEYS = [
+    "frontierX",
+    "frontierColCost",
+    "frontierColRange",
+    "frontierTableCaption",
+  ];
+  for (const lang of Object.keys(LOCALES)) {
+    for (const key of SCOPE_KEYS) {
+      const value = LOCALES[lang][key];
+      assert.equal(typeof value, "string", `${lang}.${key} is not a string`);
+      assert.ok(value.trim().length > 0, `${lang}.${key} is empty`);
+    }
+  }
+  const en = LOCALES.en;
+  // The axis names both the basis and the sourcing.
+  assert.match(en.frontierX, /parts/i);
+  assert.match(en.frontierX, /DIY/i);
+  assert.match(en.frontierColCost, /parts/i);
+  assert.match(en.frontierColRange, /DIY/i);
+  // The caption says what the parts figure excludes, so "cost" cannot be read
+  // as installed.
+  assert.match(en.frontierTableCaption, /parts/i);
+  assert.match(en.frontierTableCaption, /labour/i);
 });

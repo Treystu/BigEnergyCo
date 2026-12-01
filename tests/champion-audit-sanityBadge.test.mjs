@@ -8,11 +8,15 @@
 // Run: node --test tests/champion-audit-sanityBadge.test.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 
 import { SANITY_THRESHOLDS } from "../assets/js/sizing/validate.js";
 import {
+  BROKEN_CORPUS_FLOOR,
   BROKEN_MUTATIONS,
+  SOUND_CORPUS_FLOOR,
   brokenCorpus,
+  corpusSpace,
   decisionSurface,
 } from "../scripts/champion-audit-sanityBadge.mjs";
 
@@ -94,5 +98,52 @@ test("#358: the corpus fixture is built from real states and documented mutation
     noop.filter((b) => ["bank-quartered", "bank-tenth"].includes(b.mutation))
       .length,
     0,
+  );
+});
+
+// #466 (Codex 4577060111): the corpus floors were widened but nothing pinned
+// them. The floors are #358's own acceptance numbers; the space below is what
+// the shipped generator can actually build, and the committed receipt may not
+// claim more than that.
+test("#466: the corpus generator space meets #358's declared floors", () => {
+  assert.equal(SOUND_CORPUS_FLOOR, 50);
+  assert.equal(BROKEN_CORPUS_FLOOR, 20);
+  const space = corpusSpace();
+  assert.ok(space.cities >= 9, `cities ${space.cities}`);
+  assert.equal(space.modes, 2);
+  assert.equal(space.loads, 3);
+  assert.ok(
+    space.soundMax >= SOUND_CORPUS_FLOOR,
+    `sound space ${space.soundMax} < floor ${SOUND_CORPUS_FLOOR}`,
+  );
+  // A broken floor of 20 is reachable only if enough sound states exist to
+  // carry five mutations each; four states is the minimum that clears it.
+  assert.ok(
+    space.mutationsPerState >= 4,
+    `mutations ${space.mutationsPerState}`,
+  );
+  assert.ok(
+    space.mutationsPerState * 4 >= BROKEN_CORPUS_FLOOR,
+    `${space.mutationsPerState} mutations cannot reach ${BROKEN_CORPUS_FLOOR}`,
+  );
+  // The committed corpus receipt cannot claim more cases than the generator
+  // can build: that would be a fabricated measurement.
+  const receipt = JSON.parse(
+    readFileSync(
+      new URL(
+        "../docs/lane/data-reads/2026-11-10-champion-audit-sanityCorpus.json",
+        import.meta.url,
+      ),
+      "utf8",
+    ),
+  );
+  assert.ok(Array.isArray(receipt.sound) && Array.isArray(receipt.broken));
+  assert.ok(
+    receipt.sound.length <= space.soundMax,
+    `receipt sound ${receipt.sound.length} > space ${space.soundMax}`,
+  );
+  assert.ok(
+    receipt.broken.length <= receipt.sound.length * space.mutationsPerState,
+    `receipt broken ${receipt.broken.length}`,
   );
 });

@@ -254,6 +254,23 @@ export const BROKEN_MUTATIONS = [
   },
 ];
 
+// #466 (Codex 4577060111): #358's acceptance names the floors (>50 sound,
+// >20 broken). They are DECLARED here so a shrunken generator fails a test
+// instead of quietly thinning the audit it feeds.
+export const SOUND_CORPUS_FLOOR = 50;
+export const BROKEN_CORPUS_FLOOR = 20;
+
+/** The declared size of the corpus space the generator can build. */
+export function corpusSpace() {
+  return {
+    cities: CORPUS.length,
+    modes: MODES.length,
+    loads: LOADS.length,
+    soundMax: CORPUS.length * MODES.length * LOADS.length,
+    mutationsPerState: BROKEN_MUTATIONS.length,
+  };
+}
+
 export function brokenCorpus(sound) {
   const out = [];
   for (const entry of sound) {
