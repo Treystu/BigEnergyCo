@@ -15,6 +15,28 @@ Filing rule in force: no new issue or dispatch ships until its scope is checked
 against the open set for a second home. Follow-ups are attached to the owning
 open item, not filed again.
 
+## Stand-up block — 2026-11-27 (mission re-issue; re-derived census)
+
+Two-method census: `git rev-parse origin/main` (50949ee7) plus `gh pr list` / `gh issue list`, read this session. The GitHub record outranks the carrier summary; the queue below is corrected to match.
+
+- **Main head `50949ee7`** (docs/status #467/#479 landings, #512). Rail green at every merged head this pass (#507 `0d378648`, #510 `34abbee4`, #508 `c90ce176`, #509 `4c3f238f`, #511 `fe33d725`, #512 `50949ee7`); `npm test` 2444/2444. Staging serves stamp `20261127v` / SW `beco-v342` from the merged shape; production is untouched (still the 2026-11-04 deploy).
+- **Open PRs: 1** — #513 (dependabot npm group bump, untouched by this lane).
+- **Open issues: 29** — #145, #328, #345, #353, #358, #360, #361, #362, #364, #366, #393–#399, #400, #401, #402, #403, #408, #429, #431, #438, #440, #466, #514, #515.
+  - #514 and #515 are oversight "Lessons" issues, not burndown rows; they carry their own threads and are not re-filed here.
+- **Closed this pass:** #467, #479 (receipts on the issues, mirrored to #429 and #145). #453/#442/#444/#447 and Wave 0/1 rows #436/#441/#430/#432/#433/#434/#435/#437/#439 also closed on earlier passes.
+- **#440 (Wave 1, intake priors + ladder):** landed and rendered-verified (PRs #489/#490/#492) with one stated open residue — the tariff record carries no TOU-schedule, export-regime, outage-exposure or place-class field, so those priors stay ABSENT and the live ranking is only as rich as the rate band. Next dispatch on this issue is data work, not a presentation decision.
+- **#431 (applicability):** open, parked DECISION-READY on the same tariff-record dependency.
+- **#401 anchor re-base** (paths labour/permit model to the owner's ~$3k anchor, needs cited labour data) and **#402/#403 residues:** open, data work in parallel.
+- **#438 (share card):** open, next Wave 2–3 value surface after the Wave 1 residues close.
+- **#364 (advisor CORS):** DECISION-READY, owns the six remaining staging-suite gates (228/234); act is one `wrangler deploy` of `worker/` — an access change, parked.
+- **#328 (apex challenge):** owner act on the Cloudflare dashboard, DECISION-READY, parked, never blocking.
+- **#360:** closes on the promoted state; production untouched, promotion gated on D-2026-11-13-008 (rail green + Jev vision PASS on rendered surfaces + scope flush).
+- **#466 (Codex review findings):** open; not in this lane's filed order, left for its own pass.
+
+### Readiness line (2026-11-27, re-derived)
+
+Live-defect tier closed (#467, #479, #453, #442, #444, #447). Wave 0 and Wave 1 code rows landed (#436, #441, #430, #440); #440's residue and #431 are data-gated, not presentation-gated. Next rung in filed order: the **#401 anchor re-base** (cited labour data) and the **#402/#403 residues**, then **#438 share card**. Main `50949ee7`, rail green at every merged head, `npm test` 2444/2444, staging stamp `20261127v`. #364 and #328 stay parked with their receipts; #360 waits on promotion. WAIT-STATE: idle, no in-flight command; outcome-ladder rung for this turn is a check-in naming its rung.
+
 ## Stand-up block — 2026-11-22 (owner order: simplified interface, staging-first)
 
 Filed with the ack on #429 (comment on issue #429, 2026-11-22). Two-method
