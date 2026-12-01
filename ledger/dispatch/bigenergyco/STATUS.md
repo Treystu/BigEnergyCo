@@ -845,3 +845,23 @@ Persistence wiped **and the wipe proven** before any probe: `.lane/wipe-proof.mj
 ## Readiness line (2026-11-27, after the #467/#479 landings)
 
 Next row in filed order: **#438 share card**, with #440 and #431 beside it in the live queue. Main `fe33d725`, rail green at every merged head, `npm test` 2444/2444, staging serves stamp `20261127v` / SW `beco-v342` from the merged shape, and both live-defect rows are verified on that surface with the persistence wipe proven. Production is untouched (still the 2026-11-04 deploy), so promotion stays gated on the D-2026-11-13-008 trigger (rail green + Jev vision PASS on rendered surfaces + scope flush; #360 closes on the promoted state). #328 remains owner-held and parked; #364 stays DECISION-READY behind its one worker deploy and owns the six remaining suite gates; #431 stays DECISION-READY behind case-feature data. The browser suite cannot run on CircleCI (`cimg/node:22` has no browser), so its receipts are lane-run drives on the deployed artifact, cited by log.
+
+## Landing record — 2026-11-27 (Wave 1 residues parked DECISION-READY)
+
+No code change this pass: cited labour data is absent from the repo/issue context, so #401's item 5 cannot be re-based without fabrication (which #401 exists to forbid), and #402/#403's rendered censuses need a browser-driven run this lane cannot perform. All three are parked DECISION-READY with gate receipts posted on their issues and mirrored to #429 and #145.
+
+- **#401** — items 1–4 closed by earlier landings. Item 5 (labour/permit re-base against the ~$3k anchor) and the $1 rounding residue (card net $18,318 vs chart saving $18,319) parked. `LABOUR_MODEL` stays grade C with its basis stated; the parts basis stands. Reversal condition: owner-supplied cited installed-cost dataset (source, date, sample size, region) PLUS an explicit owner order superseding the parts basis.
+- **#402** — code landed `24ef5e2e`; pairing rule + reconstruction identity pinned in the offline suite (rail). Four-card census blocked on the A-08 Actions billing lock (owner act).
+- **#403** — code landed `d0b9efb7` + `1a207892`. Five-figure test + full-page census blocked on the same Actions billing lock.
+- **Filing-time overlap check (this turn):** none of the three has a second home in the open set; attached to their own issues only. No new issue or dispatch filed.
+
+### Census — re-derived live after the parked rows (2026-11-27, read: gh issue list + check-runs, this session)
+
+- **Main head `333b6371`.** Open PRs: #513 (dependabot npm group bump, untouched). Open issues 29.
+- **Closed this pass:** none (parked, not closed).
+- **DECISION-READY with gate receipts:** #401, #402, #403, #440 (tariff-record residue), #431, #364, #328.
+- **Open burndown rows still to land:** #438 (share card), #353 (frontier), #358 (badge thresholds), #361 (staging-origin naming), #362 (plan-vs-policy drift), #366 + #393–#399 + #408 (SEO program), #360 (closes on promotion), #400/#429 (close on the 18-attribute scorecard PASS), #466 (Codex findings), #514/#515 (oversight lessons, not burndown rows).
+
+## Readiness line (2026-11-27, after the #401/#402/#403 parkings)
+
+Live-defect tier closed (#467, #479, #453, #442, #444, #447). Wave 0/1 code rows landed (#436, #441, #430, #440); their residues (#440 tariff-record, #431) and now #401/#402/#403 are DECISION-READY with gate receipts. Next rung in filed order: **#438 share card** (Wave 2–3 value surface), then #353/#358, #364, #361/#362, #366. Main `333b6371`, rail green at every merged head, `npm test` 2444/2444, staging stamp `20261127v`. #364 (six suite gates) and #328 stay parked; #360 waits on promotion (production untouched, still the 2026-11-04 deploy). WAIT-STATE: idle, no in-flight command.
