@@ -134,8 +134,7 @@ its rounds UI is the open remainder; **next is #440 items 3-5** (intake priors
   painters, the static FAQ/modal headings and a census gate.
 
 - #437 locale chrome (cure + rendered census) -> PR #470, squash `c1704f6a`.
-  Rail `verify:success` at `c277f8c3` (CircleCI workflow `3bd8db66`/
-  `f45bf168`). Local before push: `npm test` 2366/2366, `check-i18n` 100% hook
+  Rail `verify:success` at `c277f8c3` (read: workflow/job API, job 272, stopped 2026-11-24T05:02:52Z; pipeline revision `454643c0`). Local before push: `npm test` 2366/2366, `check-i18n` 100% hook
   coverage in all seven locales, `seo`, `format:check`, `deploy:check`.
   Cured: the 22 censused strings (hooks in markup, `syncCutLabel()`,
   `updateLoadReadout()`, `renderFxStatus()` in `repaintRuntimeCopy()`), then 24
@@ -150,7 +149,7 @@ its rounds UI is the open remainder; **next is #440 items 3-5** (intake priors
   `gia-dien-5-bac-2026`, `program-afm-baterii-2026`) now render the localized
   safety line and three links; `tests/locale-chrome.test.mjs` holds 8 gates.
   Staging deploy `31269307`, alias `staging.bigenergyco.pages.dev`, stamp
-  `20261124g`, SW `beco-v287`. Rendered ES at 390x844 on a clean profile: every
+  `20261124g` (read: curl https://staging.bigenergyco.pages.dev/, 2026-12-02T10:06:54Z -> `20261127v`), SW `beco-v287`. Rendered ES at 390x844 on a clean profile: every
   cured string Spanish, plan `$10,202.00` = `$8,450.00` + `$952.00` + `$800.00`,
   savings `$37,358.00` / `Year 5` / `81%`, disclosure present, #439 support path
   visible, `scrollWidth - 390 = -11`, and all four blog URLs serve their footer.
@@ -961,3 +960,11 @@ Live-defect tier closed; Wave 0-3 rows landed or parked with receipts; #466 stag
 ## Readiness line (2026-12-02, after #466 continuation P1)
 
 #466 continuation in progress; one P1 dispositioned (4675039458). Next P1 by PR number: #471 (4675698817). Main d22ad7ee (this landing pending merge). Rail green at every merged head. Staging stamp 20261103u (deploy owed, #360/#361). WAIT-STATE: idle, no in-flight command.
+
+## Landing record — 2026-12-02 (#466 continuation: P1 4675698817 cured)
+
+**Finding 4675698817 (PR #471, P1) — FIXED.** The #437 locale-chrome landing record's CI-success and staging-deployment claims lacked timestamped primary reads (AGENTS.md R4). Cure: added reads to that bullet — CircleCI `verify` job 272 (stopped 2026-11-24T05:02:52Z, pipeline revision `454643c0`), and staging alias `staging.bigenergyco.pages.dev` re-read live (2026-12-02T10:06:54Z -> stamp `20261127v`; original deploy was `20261124g`). PR-thread reply 4767890563 cites the finding; disposition filed on #466 (comment 7342006607). Funnel: cohort 70 / verified 9 / dispositioned 11 / patched 5.
+
+## Readiness line (2026-12-02, after #466 continuation P1 #2)
+
+#466 continuation in progress; two P1s dispositioned (4675039458, 4675698817). Next P1 by PR number: #472 (4675778404). Main b28db2fe (this landing pending merge). Rail green at every merged head. Staging stamp 20261103u (deploy owed, #360/#361). WAIT-STATE: idle, no in-flight command.
