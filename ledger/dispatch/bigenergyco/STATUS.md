@@ -944,3 +944,13 @@ Live-defect tier closed; Wave 0-3 rows landed or parked with receipts; CI face c
 ## Readiness line (2026-12-01, after the coordinate-disclosure cure)
 
 The manual coordinate entry is reachable again and pinned; the live-defect tier plus this Codex P2 are the closed rows on the current shape. Main `8284181c`, rail green at every merged head, staging stamp `20261127v` (staging re-drive owed to carry this cure), production untouched (2026-11-04 deploy, #360). Next rung: the #466 cohort continuation. WAIT-STATE: idle, no in-flight command.
+
+## Landing record — 2026-12-01 (#466 staging-drive receipt parked DECISION-READY)
+
+**Re-census (live, 2026-12-01).** Main `95d0f735`. Open PRs: 1 (#513 dependabot). Open issues: 29. Live-defect tier: #442, #443, #444 CLOSED; PR #453 merged 2026-11-21. Wave 0-3: #436, #441, #430, #432, #433, #434, #435, #437, #439 CLOSED. Remaining open Google-Quality rows: #440, #431, #438. #401/#402/#403/#408 open. #466 OPEN (tracker; closes at zero unverified findings).
+
+**#466 staging-drive receipt: PARKED (DECISION-READY).** Production and staging serve the 2026-11-04 deploy of `21fac5f2` (stamp `20261103u`); no deploy since 2026-11-04T03:56Z (#360). Deploy/promote is an owner act and the staging origin is an owner call (#361). Coord-disclosure cure rendered receipt already filed (comment `7309715379`) on the merged tree via local drive; the closing deployed receipt remains owed and rides on the next owner-authorized deploy/promote. Gate receipt posted on #466 (comment `7341671699`). Not idling the queue.
+
+## Readiness line (2026-12-01, after the #466 staging-drive park)
+
+Live-defect tier closed; Wave 0-3 rows landed or parked with receipts; #466 staging-drive receipt parked DECISION-READY on an owner-act block (stale deploy, #360/#361). Main `95d0f735`, rail green at every merged head, staging stamp `20261103u` (deploy owed), production untouched (2026-11-04 deploy, #360). Next rung: #466 continuation (P1s by PR number, then P2s), then #440, #431, the numbers cluster, #515/#514, #364/#362. WAIT-STATE: idle, no in-flight command.
