@@ -180,9 +180,8 @@ Filed with the STAGING-RESTORED receipt on #429 (comment 7143378184).
   passes the page language, and `tests/locale-chrome.test.mjs` pins short+long on
   every term. Suite 2371/2371 at that head.
 - **Results surface restored.** #474 merged as `7cd81663`; PR head `37217c77`,
-  CircleCI `verify` `success` (workflow `3326e333`, pipeline revision read back as
-  `37217c77`), suite 2373/2373 there and `npm run seo` green on merged main at
-  stamp `20261124p`, SW `beco-v296`. #468's runtime fold and the stylesheet that
+  CircleCI `verify` `success` (read: workflow/job API, job 266, stopped 2026-11-24T03:15:10Z; pipeline revision `37217c77`), suite 2373/2373 there and `npm run seo` green on merged main at
+  stamp `20261124p` (read: curl https://bfd68431.bigenergyco.pages.dev/, 2026-12-02T10:01:15Z), SW `beco-v296`. #468's runtime fold and the stylesheet that
   hid `.results-demoted` are gone; `#pathsPanel`, `#resultsMore` and the frontier
   are back in their pre-#468 positions, so the readable card, both charts, the
   frontier and the cost comparison render with the disclosure closed.
@@ -954,3 +953,11 @@ The manual coordinate entry is reachable again and pinned; the live-defect tier 
 ## Readiness line (2026-12-01, after the #466 staging-drive park)
 
 Live-defect tier closed; Wave 0-3 rows landed or parked with receipts; #466 staging-drive receipt parked DECISION-READY on an owner-act block (stale deploy, #360/#361). Main `95d0f735`, rail green at every merged head, staging stamp `20261103u` (deploy owed), production untouched (2026-11-04 deploy, #360). Next rung: #466 continuation (P1s by PR number, then P2s), then #440, #431, the numbers cluster, #515/#514, #364/#362. WAIT-STATE: idle, no in-flight command.
+
+## Landing record — 2026-12-02 (#466 continuation: P1 4675039458 cured)
+
+**Finding 4675039458 (PR #469, P1) — FIXED.** The 2026-11-24 landing record's CI-success and staging-deployment claims lacked timestamped primary reads (AGENTS.md R4). Cure: added reads to that record — CircleCI `verify` job 266 (stopped 2026-11-24T03:15:10Z, pipeline revision `37217c77`), and staging stamp `20261124p` re-read live at https://bfd68431.bigenergyco.pages.dev/ (2026-12-02T10:01:15Z, stamp unchanged). PR-thread reply 4767814476 cites the finding; disposition filed on #466 (comment 7341849824). Funnel: cohort 70 / verified 9 / dispositioned 10 / patched 4.
+
+## Readiness line (2026-12-02, after #466 continuation P1)
+
+#466 continuation in progress; one P1 dispositioned (4675039458). Next P1 by PR number: #471 (4675698817). Main d22ad7ee (this landing pending merge). Rail green at every merged head. Staging stamp 20261103u (deploy owed, #360/#361). WAIT-STATE: idle, no in-flight command.
