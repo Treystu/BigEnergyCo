@@ -161,6 +161,11 @@ its rounds UI is the open remainder; **next is #440 items 3-5** (intake priors
   merged stamp: 96 URLs, unchanged set, `npm run seo` green; served sitemap sha
   `61cbf996c3a3f443` (the `20261122f` baseline file hashed
   `12717cc9eeba47cf` — same URL set, no rows added or dropped).
+  (read: CircleCI verify job 274 success, stopped 2026-11-24T05:15:02Z, on branch
+  `docs/437-merged-stamp` at commit `0a2ca5fa`; curl https://c8eff1bb.bigenergyco.pages.dev/
+  2026-12-04T13:47:02Z -> stamp `20261124h`, SW `beco-v288` via sw.js; curl
+  https://c8eff1bb.bigenergyco.pages.dev/sitemap.xml 2026-12-04T13:47:02Z -> sha
+  `61cbf996c3a3f443`, 96 <loc>.)
   NOT closed: the results-detail panel still paints English (`3.8 kW of panels`,
   `81% less grid energy`, `Your ~80% target`, the system-spec and BOS tables,
   `Install App`) — parked DECISION-READY on #437 as its own dispatch, because it
@@ -968,3 +973,20 @@ Live-defect tier closed; Wave 0-3 rows landed or parked with receipts; #466 stag
 ## Readiness line (2026-12-02, after #466 continuation P1 #2)
 
 #466 continuation in progress; two P1s dispositioned (4675039458, 4675698817). Next P1 by PR number: #472 (4675778404). Main b28db2fe (this landing pending merge). Rail green at every merged head. Staging stamp 20261103u (deploy owed, #360/#361). WAIT-STATE: idle, no in-flight command.
+
+## Landing record — 2026-12-04 (#466 continuation: P1 4675778404 cured)
+
+**Finding 4675778404 (PR #472, P1) — FIXED.** The #437 merged-stamp re-drive record asserted
+deployed state, rendered checks and a served sitemap hash without timestamped primary reads
+(AGENTS.md R4). Cure: attached reads to that block — CircleCI `verify` job 274 (stopped
+2026-11-24T05:15:02Z, pipeline branch `docs/437-merged-stamp`, commit `0a2ca5fa`); deployed
+surface re-read live at https://c8eff1bb.bigenergyco.pages.dev/ (2026-12-04T13:47:02Z -> stamp
+`20261124h`, SW `beco-v288` via sw.js; sitemap sha `61cbf996c3a3f443`, 96 URLs). PR-thread reply
+7413407321 cites the finding; disposition filed on #466 (comment 7413409752). Funnel: cohort 70 /
+verified 9 / dispositioned 12 / patched 5.
+
+## Readiness line (2026-12-04, after #466 continuation P1 #3)
+
+#466 continuation in progress; three P1s dispositioned (4675039458, 4675698817, 4675778404). Next P1
+by PR number: #473 (4679132270). Main 683661f9, rail green at every merged head. Staging stamp 20261103u
+(deploy owed, #360/#361). WAIT-STATE: idle, no in-flight command.
