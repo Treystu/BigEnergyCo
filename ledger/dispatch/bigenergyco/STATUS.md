@@ -211,7 +211,10 @@ igualar 10 a ~33°`. #477 (`0bdd2805`) put the shared-result note in the
   before the reader's language is applied; verified in ES as `Este es el
 resultado que alguien compartió contigo…` on deploy `4f2e81b5` (390x844,
   `scrollWidth - 390 = -11`, plan still `$7,114.00` = `$1,652.00` + `$4,150.00` +
-  `$1,312.00`).
+  `$1,312.00`). Verification battery (distinct from the rendered ES checks above):
+  CircleCI `verify` job 287 success (stopped 2026-11-24T20:38:59Z; 8 steps all success) for
+  `dfbfa98f`; job 289 success (stopped 2026-11-24T20:57:09Z; 8 steps all success) for
+  `0bdd2805` (read: v2 job API + v1.1 build API, re-read 2026-12-04T14:29:00Z).
 - **ES census on the restored surface (filed on #429, comment 7144294205).** Eleven
   English groups remain on a Spanish page; one (the share-loaded line) is cured by
   #477, nine are untouched and are the next dispatch (`Starts from ~$149/mo…`, the
