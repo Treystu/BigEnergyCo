@@ -184,7 +184,7 @@ Filed with the STAGING-RESTORED receipt on #429 (comment 7143378184).
   passes the page language, and `tests/locale-chrome.test.mjs` pins short+long on
   every term. Suite 2371/2371 at that head.
 - **Results surface restored.** #474 merged as `7cd81663`; PR head `37217c77`,
-  CircleCI `verify` `success` (read: workflow/job API, job 266, stopped 2026-11-24T03:15:10Z; pipeline revision `37217c77`), suite 2373/2373 there and `npm run seo` green on merged main at
+  CircleCI `verify` `success` (read: v2 job API job 266 + v1.1 build API, re-read 2026-12-04T14:19:19Z; stopped 2026-11-24T03:15:10Z; 8 steps all success - check-chars 0, SEO 0, code style 0, deploy staging 0, offline tests 0; pipeline revision `37217c77`; check-run annotations: none on the CircleCI job), suite 2373/2373 there and `npm run seo` green on merged main at
   stamp `20261124p` (read: curl https://bfd68431.bigenergyco.pages.dev/, 2026-12-02T10:01:15Z), SW `beco-v296`. #468's runtime fold and the stylesheet that
   hid `.results-demoted` are gone; `#pathsPanel`, `#resultsMore` and the frontier
   are back in their pre-#468 positions, so the readable card, both charts, the
