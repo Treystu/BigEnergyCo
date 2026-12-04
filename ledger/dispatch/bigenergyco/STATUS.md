@@ -232,6 +232,11 @@ Chemistry Limits`, the three chemistry sentences, `Your currency`), plus the
 
 Three landings, all rail-green at their exact head (CircleCI `verify`, check-runs
 read, never the combined status API), all staged only — production untouched:
+(read: CircleCI v2 job API — job 293 success stopped 2026-11-25T10:53:28Z for
+`2d6191ba`, job 295 success stopped 2026-11-25T11:12:00Z for `42ad5906`, job 297
+success stopped 2026-11-25T11:27:18Z for `846afbfc`; re-read 2026-12-04T14:42Z.
+Staging deploy `https://924d7528.bigenergyco.pages.dev` stamp `20261125c` is the
+rendered census recorded below.)
 
 - **#480, squash `2d6191ba`** (head `53c2467f`). Keyed the nine English groups the
   restored-surface ES census named. Five were dictionary copy whose painter never
@@ -1029,3 +1034,37 @@ verified 9 / dispositioned 14 / patched 6.
 4679132270, 4686036574). Next P1 by PR number: #478. Main 370ae724, rail green at every
 merged head. Staging stamp 20261103u (deploy owed, #360/#361). WAIT-STATE: idle, no in-flight
 command.
+
+
+## DECISION-READY parking entry — 2026-12-04 (Codex 4694267241 / PR #534)
+
+**Finding 4694267241 (PR #483, P1) — CURE READY, BLOCKED ON CIRCLECI STALL.**
+Cure content: timestamped primary reads attached to the #483 landing record
+(CircleCI verify jobs 293/295/297 success with stopped timestamps; staging deploy
+stamp `20261125c`). PR #534 head `fda48a25` (docs-only, +5 lines).
+
+**CircleCI blocker (platform-side, not config):**
+- Required check: `ci/circleci: verify` (ruleset `main-protection`, id 23626777).
+- Config validation: `.circleci/config.yml` parses as valid YAML (version 2.1,
+  jobs: [verify], workflows: [verify]); no syntax error.
+- Pipeline API: all pipelines for `docs/466-landing-4694267241` (and recent main
+  pipelines) report state `created` with `errors: []`; zero workflows returned by
+  the v2 workflow endpoint for 10+ minutes.
+- PR check surface: GitHub reports `ci/circleci: verify` as `pending`
+  ("CircleCI is running your tests") with workflow URL
+  `https://app.circleci.com/workflow/24bcbd6c-fe7c-4e81-8b5a-60dffbac0323/...`.
+- Diagnosis: config is sound and the check name matches branch protection; the
+  stall is a CircleCI platform-side processing delay/outage, not a repo error.
+- Recommended action: wait for CircleCI to transition the pending workflow to
+  success, then squash-merge PR #534 and fast-forward main. No repo change
+  required.
+
+**Gate evidence (available, local):**
+- `node scripts/check-chars.mjs`: clean (all tracked files).
+- `npm run format:check`: OK (1557 tracked files).
+- `npm test`: 2451/2451 pass (run 2026-12-04, ~203s).
+- Rendered status: unchanged from prior record; no browser drive performed.
+
+Funnel: disposition not yet filed (blocked on merge). Cohort 70 / verified 9 /
+dispositioned 16 / patched 6 (unchanged until merge). WAIT-STATE: blocked on
+CircleCI platform; PR #534 open, no further polling this turn.
