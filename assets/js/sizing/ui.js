@@ -13,11 +13,11 @@
 // NOTE: nasa.js also exports CITY_PRESETS, but location search here uses the
 // CITY_CATALOG in cities.js — importing the preset list would only bloat the
 // bundle, so it is deliberately not imported.
-import { APPLIANCES } from "./appliances.js?v=20261127v";
+import { APPLIANCES } from "./appliances.js?v=20261204a";
 import {
   INSTALL_NAV_BREAKPOINT_PX,
   installReveal,
-} from "./pwa-install.js?v=20261127v";
+} from "./pwa-install.js?v=20261204a";
 import {
   USE_CASES,
   USE_CASE_IDS,
@@ -28,28 +28,28 @@ import {
   normaliseOutageTarget,
   DEFAULT_RESERVE_PCT,
   DEFAULT_TOU,
-} from "./usecases.js?v=20261127v";
-import { rankCases } from "./intake-priors.js?v=20261127v";
+} from "./usecases.js?v=20261204a";
+import { rankCases } from "./intake-priors.js?v=20261204a";
 import {
   createRunChannel,
   staleRunAction,
   errorReleasesRunChannel,
   RUN_REPLY_DEADLINE_MS,
-} from "./run-coordinator.js?v=20261127v";
+} from "./run-coordinator.js?v=20261204a";
 import {
   assumptionDisclosureKeys,
   cutRowVisible,
   tierForGeneratorRuntime,
   generatorRuntimeForTier,
   generatorAllowedForRuntime,
-} from "./mode-chrome.js?v=20261127v";
-import { CITY_CATALOG, nearestCity } from "./cities.js?v=20261127v";
-import { bestAffordableCurvePoint } from "../shared/budget-targets.js?v=20261127v";
+} from "./mode-chrome.js?v=20261204a";
+import { CITY_CATALOG, nearestCity } from "./cities.js?v=20261204a";
+import { bestAffordableCurvePoint } from "../shared/budget-targets.js?v=20261204a";
 import {
   locateMe,
   purgeLegacyCityCache,
   setupCitySearch,
-} from "./location-picker.js?v=20261127v";
+} from "./location-picker.js?v=20261204a";
 
 import {
   estimateTariff,
@@ -58,15 +58,15 @@ import {
   fxMeta,
   DAYS_PER_MONTH,
   battOnlyCost,
-} from "./pricing.js?v=20261127v";
+} from "./pricing.js?v=20261204a";
 // The country -> currency table. Static, not lazy: it is consulted the moment
 // a location resolves, so a dynamic import would only add a round trip to the
 // one path that must not wait. Its 11.5 KB is data, and the first-load budget
 // below records the deliberate trade.
-import { currencyForCountry } from "./country-currency.js?v=20261127v";
+import { currencyForCountry } from "./country-currency.js?v=20261204a";
 
-import { savingsPanelState, seriesBreakdown } from "./money.js?v=20261127v";
-import { partsBreakdown } from "./plan-card.js?v=20261127v";
+import { savingsPanelState, seriesBreakdown } from "./money.js?v=20261204a";
+import { partsBreakdown } from "./plan-card.js?v=20261204a";
 
 // THE FOUR WAYS TO PAY FOR ONE SYSTEM (master plan D-01 §6.4, R-PATH-01..10).
 //
@@ -85,7 +85,7 @@ let pathsLoading = null;
 function loadPaths() {
   if (pathsApi) return Promise.resolve(pathsApi);
   if (!pathsLoading)
-    pathsLoading = import("./paths.js?v=20261127v").then((mod) => {
+    pathsLoading = import("./paths.js?v=20261204a").then((mod) => {
       pathsApi = mod;
       PATHS_HORIZON_YEARS = mod.HORIZON_YEARS;
       return mod;
@@ -96,15 +96,15 @@ import {
   leadAcidChipCopy,
   leadAcidComparison,
   leadAcidReferenceCopy,
-} from "./lead-acid.js?v=20261127v";
+} from "./lead-acid.js?v=20261204a";
 
 import {
   buildBom,
   panelLayout,
   PANEL_WATTS_DEFAULT,
-} from "./bom.js?v=20261127v";
+} from "./bom.js?v=20261204a";
 
-import { BOM_ITEMS } from "../shared/content.js?v=20261127v";
+import { BOM_ITEMS } from "../shared/content.js?v=20261204a";
 
 import {
   applyI18n,
@@ -113,11 +113,11 @@ import {
   // uses, so `t` is a binding to the one implementation rather than a second
   // copy of the placeholder contract.
   translate as t,
-} from "../shared/i18n.js?v=20261127v";
-import { escapeHtml, escapeAttr } from "../shared/escape.js?v=20261127v";
-import { byId as $, el } from "../shared/dom.js?v=20261127v";
-import { JARGON, explainElement } from "../shared/jargon-dict.js?v=20261127v";
-import { buildSimpleView } from "../shared/simple-view.js?v=20261127v";
+} from "../shared/i18n.js?v=20261204a";
+import { escapeHtml, escapeAttr } from "../shared/escape.js?v=20261204a";
+import { byId as $, el } from "../shared/dom.js?v=20261204a";
+import { JARGON, explainElement } from "../shared/jargon-dict.js?v=20261204a";
+import { buildSimpleView } from "../shared/simple-view.js?v=20261204a";
 import {
   advisorJevContext,
   interpretSanity,
@@ -125,31 +125,31 @@ import {
   renderSanityBadge,
   requestSanity,
   sanityState,
-} from "./validate.js?v=20261127v";
+} from "./validate.js?v=20261204a";
 import {
   CUT_TARGET_PCT,
   sliderStateDrifted,
   targetForPct,
-} from "../shared/cut-targets.js?v=20261127v";
+} from "../shared/cut-targets.js?v=20261204a";
 import {
   MAX_DAILY_KWH,
   MIN_DAILY_KWH,
   SHARE_PREFIX,
   b64urlEncode,
   parseShareHash,
-} from "./share-codec.js?v=20261127v";
+} from "./share-codec.js?v=20261204a";
 import {
   hasInfeasibleCopy,
   infeasibleCopyKeys,
-} from "./infeasible-copy.js?v=20261127v";
-import { csvDocument, partsListRows } from "./parts-csv.js?v=20261127v";
+} from "./infeasible-copy.js?v=20261204a";
+import { csvDocument, partsListRows } from "./parts-csv.js?v=20261204a";
 import {
   fuelBurnPerKwh,
   fuelDisplay,
   fuelRateUsd,
   fuelTypeName,
   isImperialLocation,
-} from "./fuel-units.js?v=20261127v";
+} from "./fuel-units.js?v=20261204a";
 
 import {
   createLeafletProvider,
@@ -157,18 +157,18 @@ import {
   rotatedRectangleAreaM2,
   rotatedRectangleCorners,
   manualRoofHint,
-} from "./map-provider.js?v=20261127v";
+} from "./map-provider.js?v=20261204a";
 import {
   createWizard,
   persistWizard,
   restoreWizard,
-} from "./wizard.js?v=20261127v";
-import { tiltValueSummary } from "./tilt-harvest.js?v=20261127v";
+} from "./wizard.js?v=20261204a";
+import { tiltValueSummary } from "./tilt-harvest.js?v=20261204a";
 import {
   interpolateCurveTarget,
   surplusAnchor,
   budgetSpanMax,
-} from "./budget-span.js?v=20261127v";
+} from "./budget-span.js?v=20261204a";
 // Heavy modules used only after a sizing result stay outside the initial UI graph.
 let _engine = null;
 let _charts = null;
@@ -180,10 +180,10 @@ let _chartsInitialized = false;
 function preloadRunModules() {
   if (!_runModulesPromise) {
     _runModulesPromise = Promise.all([
-      import("./engine.js?v=20261127v"),
-      import("./charts.js?v=20261127v"),
-      import("./frontier-chart.js?v=20261127v"),
-      import("./rescale.js?v=20261127v"),
+      import("./engine.js?v=20261204a"),
+      import("./charts.js?v=20261204a"),
+      import("./frontier-chart.js?v=20261204a"),
+      import("./rescale.js?v=20261204a"),
     ])
       .then(([engine, charts, frontierChart, rescale]) => {
         _engine = engine;
@@ -251,9 +251,9 @@ import {
   batteryReplacements,
   lifetimeCostUsd,
   cumulativeCostSeries,
-} from "./money.js?v=20261127v";
+} from "./money.js?v=20261204a";
 
-import { fullRange, landedMidBattKwhFor } from "./pricing.js?v=20261127v";
+import { fullRange, landedMidBattKwhFor } from "./pricing.js?v=20261204a";
 
 let worker = null;
 
@@ -4376,7 +4376,7 @@ function restoreRunButton() {
 function ensureWorker() {
   if (!worker) {
     const runWorker = new Worker(
-      "./assets/js/sizing/sizing-worker.js?v=20261127v",
+      "./assets/js/sizing/sizing-worker.js?v=20261204a",
       {
         type: "module",
       },
@@ -6920,10 +6920,15 @@ function bomRetailLabel(retail) {
 }
 
 function bomControllerSuggestion(controller) {
-  const amps = controller?.suggestionAmps ?? controller?.ampsRequired ?? 0;
-  return amps <= 100
-    ? t("dControllerOne", { amps })
-    : t("dControllerSplit", { n: Math.ceil(amps / 100) });
+  // The split decision and tracker count come from the required current, not
+  // from `suggestionAmps`, which is capped at the largest standard controller
+  // size (100 A) and would otherwise collapse a multi-tracker array into one
+  // undersized controller. `suggestionAmps` is reserved for the single-controller
+  // branch only (Codex 4679132270).
+  const ampsRequired = controller?.ampsRequired ?? 0;
+  return ampsRequired <= 100
+    ? t("dControllerOne", { amps: controller?.suggestionAmps ?? ampsRequired })
+    : t("dControllerSplit", { n: Math.ceil(ampsRequired / 100) });
 }
 
 function bomReferenceUnit(inverter) {
@@ -9875,11 +9880,11 @@ async function initSizingUI() {
     // for it. The loader arms the CTA's own pointerdown and click handlers, and the
     // feature module was already a click-time import. Without the loader the CTA is a
     // plain link — the same fallback the loader's catch takes.
-    import("../shared/translation-suggestion-loader.js?v=20261127v")
+    import("../shared/translation-suggestion-loader.js?v=20261204a")
       .then(({ installTranslationSuggestionLoader }) => {
         installTranslationSuggestionLoader(
           document.querySelector("[data-translation-suggestion]"),
-          () => import("../translation-suggestion.js?v=20261127v"),
+          () => import("../translation-suggestion.js?v=20261204a"),
         );
       })
       .catch(() => {});
