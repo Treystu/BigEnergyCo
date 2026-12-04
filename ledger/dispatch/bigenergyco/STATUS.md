@@ -1034,3 +1034,37 @@ verified 9 / dispositioned 14 / patched 6.
 4679132270, 4686036574). Next P1 by PR number: #478. Main 370ae724, rail green at every
 merged head. Staging stamp 20261103u (deploy owed, #360/#361). WAIT-STATE: idle, no in-flight
 command.
+
+
+## DECISION-READY parking entry — 2026-12-04 (Codex 4694267241 / PR #534)
+
+**Finding 4694267241 (PR #483, P1) — CURE READY, BLOCKED ON CIRCLECI STALL.**
+Cure content: timestamped primary reads attached to the #483 landing record
+(CircleCI verify jobs 293/295/297 success with stopped timestamps; staging deploy
+stamp `20261125c`). PR #534 head `fda48a25` (docs-only, +5 lines).
+
+**CircleCI blocker (platform-side, not config):**
+- Required check: `ci/circleci: verify` (ruleset `main-protection`, id 23626777).
+- Config validation: `.circleci/config.yml` parses as valid YAML (version 2.1,
+  jobs: [verify], workflows: [verify]); no syntax error.
+- Pipeline API: all pipelines for `docs/466-landing-4694267241` (and recent main
+  pipelines) report state `created` with `errors: []`; zero workflows returned by
+  the v2 workflow endpoint for 10+ minutes.
+- PR check surface: GitHub reports `ci/circleci: verify` as `pending`
+  ("CircleCI is running your tests") with workflow URL
+  `https://app.circleci.com/workflow/24bcbd6c-fe7c-4e81-8b5a-60dffbac0323/...`.
+- Diagnosis: config is sound and the check name matches branch protection; the
+  stall is a CircleCI platform-side processing delay/outage, not a repo error.
+- Recommended action: wait for CircleCI to transition the pending workflow to
+  success, then squash-merge PR #534 and fast-forward main. No repo change
+  required.
+
+**Gate evidence (available, local):**
+- `node scripts/check-chars.mjs`: clean (all tracked files).
+- `npm run format:check`: OK (1557 tracked files).
+- `npm test`: 2451/2451 pass (run 2026-12-04, ~203s).
+- Rendered status: unchanged from prior record; no browser drive performed.
+
+Funnel: disposition not yet filed (blocked on merge). Cohort 70 / verified 9 /
+dispositioned 16 / patched 6 (unchanged until merge). WAIT-STATE: blocked on
+CircleCI platform; PR #534 open, no further polling this turn.
