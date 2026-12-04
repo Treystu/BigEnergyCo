@@ -232,6 +232,11 @@ Chemistry Limits`, the three chemistry sentences, `Your currency`), plus the
 
 Three landings, all rail-green at their exact head (CircleCI `verify`, check-runs
 read, never the combined status API), all staged only — production untouched:
+(read: CircleCI v2 job API — job 293 success stopped 2026-11-25T10:53:28Z for
+`2d6191ba`, job 295 success stopped 2026-11-25T11:12:00Z for `42ad5906`, job 297
+success stopped 2026-11-25T11:27:18Z for `846afbfc`; re-read 2026-12-04T14:42Z.
+Staging deploy `https://924d7528.bigenergyco.pages.dev` stamp `20261125c` is the
+rendered census recorded below.)
 
 - **#480, squash `2d6191ba`** (head `53c2467f`). Keyed the nine English groups the
   restored-surface ES census named. Five were dictionary copy whose painter never
