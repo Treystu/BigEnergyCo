@@ -1008,3 +1008,21 @@ browser-driven in this seat. Funnel: cohort 70 / verified 9 / dispositioned 13 /
 4679132270). Next P1 by PR number: #475 (4686036574). Main 6ca0be6b, rail green at every
 merged head. Staging stamp 20261103u (deploy owed, #360/#361). WAIT-STATE: idle, no in-flight
 command.
+
+## Landing record — 2026-12-04 (#466 continuation: P1 4686036574 cured)
+
+**Finding 4686036574 (PR #475, P1) — FIXED.** Attach required primary-read evidence to the
+CI claim. Cure: the `Results surface restored` landing record now carries CircleCI job 266
+primary reads (v2 job API + v1.1 build API; 8 steps all success; check-run annotations none;
+stopped 2026-11-24T03:15:10Z; pipeline revision `37217c77`). PR #530 squash
+`370ae7245e44e9a5a3794f54a4a49f0ba46ecd1c`; CircleCI `verify` job 414 success
+(stopped 2026-12-04T14:22:43Z). PR-thread reply `4801040991`; disposition filed on #466
+(comment `7414256771`). Rendered status: unchanged from prior record. Funnel: cohort 70 /
+verified 9 / dispositioned 14 / patched 6.
+
+## Readiness line (2026-12-04, after #466 continuation P1 #5)
+
+#466 continuation in progress; five P1s dispositioned (4675039458, 4675698817, 4675778404,
+4679132270, 4686036574). Next P1 by PR number: #478. Main 370ae724, rail green at every
+merged head. Staging stamp 20261103u (deploy owed, #360/#361). WAIT-STATE: idle, no in-flight
+command.
