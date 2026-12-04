@@ -570,6 +570,13 @@ test("#437: the restored-surface intake chrome repaints on a language change", (
   ]) {
     assert.ok(body.includes(call), `repaintRuntimeCopy must call ${call}`);
   }
+  // The painter must actually be defined, not just called (Codex 4693777870):
+  // a misspelled call would otherwise pass the string check above.
+  assert.match(
+    ui,
+    /function\s+repaintTariffNote\s*\(\)/,
+    "repaintTariffNote must be defined where repaintRuntimeCopy calls it",
+  );
   for (const key of [
     "derateHintMpptTypical",
     "fxRateLabel",
