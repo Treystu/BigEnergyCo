@@ -990,3 +990,21 @@ verified 9 / dispositioned 12 / patched 5.
 #466 continuation in progress; three P1s dispositioned (4675039458, 4675698817, 4675778404). Next P1
 by PR number: #473 (4679132270). Main 683661f9, rail green at every merged head. Staging stamp 20261103u
 (deploy owed, #360/#361). WAIT-STATE: idle, no in-flight command.
+
+## Landing record — 2026-12-04 (#466 continuation: P1 4679132270 cured)
+
+**Finding 4679132270 (PR #473, P1) — FIXED.** Base controller splitting on the required
+current. Cure: `bomControllerSuggestion` now keys the split decision and tracker count on
+`ampsRequired`; `suggestionAmps` (capped at 100 A) is reserved for the single-controller
+branch. PR #528 squash `6ca0be6b9abb2a9630a6e41c2b44ccaf774487fd`; branch head `973821e8`;
+CircleCI `verify` job 410 success (stopped 2026-12-04T14:11:09Z). Pinning test
+`tests/controller-suggestion.test.mjs` (1/1 pass; fails on pre-fix HEAD). PR-thread reply
+`4800920068`; disposition filed on #466 (comment `7414002445`). Rendered status: not
+browser-driven in this seat. Funnel: cohort 70 / verified 9 / dispositioned 13 / patched 6.
+
+## Readiness line (2026-12-04, after #466 continuation P1 #4)
+
+#466 continuation in progress; four P1s dispositioned (4675039458, 4675698817, 4675778404,
+4679132270). Next P1 by PR number: #475 (4686036574). Main 6ca0be6b, rail green at every
+merged head. Staging stamp 20261103u (deploy owed, #360/#361). WAIT-STATE: idle, no in-flight
+command.
