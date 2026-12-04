@@ -1,4 +1,4 @@
-import { translationSuggestionUrl } from "./shared/translation-suggestion-url.js?v=20261127v";
+import { translationSuggestionUrl } from "./shared/translation-suggestion-url.js?v=20261204a";
 
 const link = document.querySelector("[data-translation-suggestion]");
 
